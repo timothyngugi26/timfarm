@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tim Farm | Healthy Roots, Healthy Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf7ef;
+    color: #333;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #1b5e20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+
+.logo {
+    color: #fff;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #ffca28;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ffca28;
+}
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+                url("https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    color: white;
+    position: relative;
+}
+
+.hero::after {
+    content: "🍠🥔🍟";
+    position: absolute;
+    right: 8%;
+    bottom: 15%;
+    font-size: 80px;
+    opacity: 0.2;
+    letter-spacing: 20px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 22px;
+    max-width: 650px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff9800;
+    padding: 15px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #f57c00;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(255, 152, 0, 0.3);
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.title {
+    text-align: center;
+    font-size: 42px;
+    color: #1b5e20;
+    margin-bottom: 50px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+    transition: .3s;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 45px rgba(0,0,0,.12);
+}
+
+.card-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h2 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+}
+
+.card p {
+    line-height: 1.7;
+    color: #555;
+}
+
+.nutrition-badge {
+    display: inline-block;
+    background: #ffca28;
+    color: #1b5e20;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 8px 5px 0 0;
+}
+
+.card-btn {
+    display: inline-block;
+    margin-top: 15px;
+    color: #1b5e20;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.card-btn:hover {
+    color: #ff9800;
+    transform: translateX(5px);
+}
+
+.about {
+    background: #e8f5e9;
+    text-align: center;
+}
+
+.about p {
+    max-width: 900px;
+    margin: auto;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.brand-architecture {
+    background: #f5f0e6;
+}
+
+.brand-tree {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.brand-root {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 20px;
+}
+
+.branch {
+    padding-left: 30px;
+    border-left: 3px solid #ffca28;
+}
+
+.branch-item {
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+.branch-children {
+    padding-left: 30px;
+    color: #555;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.banner {
+    background: #1b5e20;
+    color: white;
+    text-align: center;
+    padding: 70px;
+}
+
+.banner h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.banner p {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.phone {
+    font-size: 55px;
+    font-weight: bold;
+    color: #ffca28;
+    margin-bottom: 30px;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #25D366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+footer {
+    background: #0d3b12;
+    color: white;
+    padding: 50px 8%;
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: left;
+}
+
+.footer-grid h3 {
+    color: #ffca28;
+    margin-bottom: 15px;
+}
+
+.footer-grid p {
+    line-height: 1.8;
+    opacity: 0.8;
+}
+
+.footer-divider {
+    margin: 30px 0;
+    border-color: #2d5a2d;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+    
+    nav {
+        margin-top: 15px;
+    }
+    
+    nav a {
+        margin: 0 12px;
+        font-size: 14px;
+    }
+    
+    .hero h1 {
+        font-size: 42px;
+    }
+    
+    .hero p {
+        font-size: 18px;
+    }
+    
+    .hero::after {
+        font-size: 40px;
+        right: 5%;
+        bottom: 10%;
+    }
+    
+    .phone {
+        font-size: 36px;
+    }
+    
+    .banner {
+        padding: 40px 20px;
+    }
+    
+    .banner h2 {
+        font-size: 32px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌿 TIM <span>FARM</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#ujix">UJIX</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Healthy Roots.<br>Healthy Future.</h1>
+        <p>Tim Farm is your trusted source for premium Kenyan tubers and innovative healthy foods. From fresh Nduma, Cassava and Sweet Potatoes to delicious TuberFries, nutritious UJIX Flour and refreshing UJIX PAWA.</p>
+        <a href="#" class="btn">Order Now</a>
+    </div>
+</section>
+
+<section id="products">
+    <h1 class="title">Our Products</h1>
+    <div class="products">
+        <div class="card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1598034983782-3b6a3f3d9a0d?auto=format&fit=crop&w=400&h=200&q=80" alt="Fresh Tubers">
+            </div>
+            <div class="card-content">
+                <h2>🥔 Fresh Tubers</h2>
+                <p>Fresh Nduma (Arrowroots), Cassava and Sweet Potatoes directly from trusted farmers.</p>
+                <span class="nutrition-badge">🌱 High in Fiber</span>
+                <span class="nutrition-badge">💪 Natural Energy</span>
+                <br>
+                <a href="#" class="card-btn">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1584589167171-9f4b1e64f7b6?auto=format&fit=crop&w=400&h=200&q=80" alt="Tuber Fries">
+            </div>
+            <div class="card-content">
+                <h2>🍟 TuberFries</h2>
+                <p>Modern snacks made from fried Cassava, Nduma and Sweet Potatoes. Healthy. Crispy. Delicious.</p>
+                <span class="nutrition-badge">✨ Gluten Free</span>
+                <span class="nutrition-badge">🔥 Crispy & Healthy</span>
+                <br>
+                <a href="#" class="card-btn">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&h=200&q=80" alt="UJIX Flour">
+            </div>
+            <div class="card-content">
+                <h2>🌾 UJIX Flour</h2>
+                <p>A nutritious flour blended from Nduma, Cassava, Sweet Potatoes, Peanuts and Green Bananas (Mutore). Perfect for healthy breakfast porridge.</p>
+                <span class="nutrition-badge">🌿 Nutrient Rich</span>
+                <span class="nutrition-badge">🥣 Perfect for Uji</span>
+                <br>
+                <a href="#" class="card-btn">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=400&h=200&q=80" alt="UJIX PAWA">
+            </div>
+            <div class="card-content">
+                <h2>🥤 UJIX PAWA</h2>
+                <p>A ready-to-drink healthy porridge for busy students, professionals and families. Grab. Sip. Power On.</p>
+                <span class="nutrition-badge">⚡ Energy Boost</span>
+                <span class="nutrition-badge">🥤 Ready to Drink</span>
+                <br>
+                <a href="#" class="card-btn">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <h1 class="title">Why Choose Tim Farm?</h1>
+    <p>We believe Kenya's traditional foods deserve a modern identity. Our mission is to transform locally grown tubers into convenient, healthy and affordable foods for today's generation while supporting local farmers and promoting better nutrition.</p>
+</section>
+
+<section class="brand-architecture" id="ujix">
+    <h1 class="title">Brand Architecture</h1>
+    <div class="brand-tree">
+        <div class="brand-root">🌿 TIM FARM</div>
+        <div class="branch">
+            <div class="branch-item">├── Fresh Tubers</div>
+            <div class="branch-children">
+                │  ├── Nduma<br>
+                │  ├── Cassava<br>
+                │  └── Sweet Potatoes
+            </div>
+            
+            <div class="branch-item">├── TuberFries</div>
+            <div class="branch-children">
+                │  ├── Fried Nduma<br>
+                │  ├── Cassava Fries<br>
+                │  └── Sweet Potato Fries
+            </div>
+            
+            <div class="branch-item">├── UJIX Flour</div>
+            <div class="branch-children">
+                │  └── Composite Healthy Flour
+            </div>
+            
+            <div class="branch-item">└── UJIX PAWA</div>
+            <div class="branch-children">
+                   └── Ready-to-Drink Uji
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="banner" id="contact">
+    <h2>Ready to Taste Local Goodness?</h2>
+    <p>Fresh Tubers • Healthy Snacks • Nutritious Flour • Ready-to-Drink Uji</p>
+    <div class="phone">📞 0701408764</div>
+    <a href="#" class="btn">WhatsApp Order</a>
+</section>
+
+<a href="https://wa.me/254701408764" class="whatsapp-float" target="_blank">💬</a>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>🌿 TIM FARM</h3>
+            <p>Healthy Roots.<br>Healthy Future.</p>
+        </div>
+        <div>
+            <h3>Products</h3>
+            <p>🥔 Fresh Tubers</p>
+            <p>🍟 TuberFries</p>
+            <p>🌾 UJIX Flour</p>
+            <p>🥤 UJIX PAWA</p>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>📞 0701 408 764</p>
+            <p>📧 info@timfarm.com</p>
+            <p>📍 Nairobi, Kenya</p>
+        </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">© 2026 TIM FARM. All rights reserved. Made with ❤️ in Kenya</div>
+</footer>
+
+</body>
+</html>
